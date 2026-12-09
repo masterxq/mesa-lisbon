@@ -4093,28 +4093,36 @@ panfrost_mtk_detile_compute(struct panfrost_context *ctx, struct pipe_blit_info 
 
    image[0].resource = y_src;
    image[0].format = PIPE_FORMAT_R8G8B8A8_UINT;
-   image[0].shader_access = image[0].access = PIPE_IMAGE_ACCESS_READ;
+   image[0].shader_access = PIPE_IMAGE_ACCESS_READ;
+   image[0].access =
+      PIPE_IMAGE_ACCESS_READ | PIPE_IMAGE_ACCESS_DRIVER_INTERNAL;
    image[0].u.tex.level = info->src.level;
    image[0].u.tex.first_layer = 0;
    image[0].u.tex.last_layer = y_src ? (unsigned)(y_src->array_size - 1) : 0;
 
    image[1].resource = uv_src;
    image[1].format = PIPE_FORMAT_R8G8B8A8_UINT;
-   image[1].shader_access = image[1].access = PIPE_IMAGE_ACCESS_READ;
+   image[1].shader_access = PIPE_IMAGE_ACCESS_READ;
+   image[1].access =
+      PIPE_IMAGE_ACCESS_READ | PIPE_IMAGE_ACCESS_DRIVER_INTERNAL;
    image[1].u.tex.level = info->src.level;
    image[1].u.tex.first_layer = 0;
    image[1].u.tex.last_layer = uv_src ? (unsigned)(uv_src->array_size - 1) : 0;
 
    image[2].resource = y_dst;
    image[2].format = PIPE_FORMAT_R8G8B8A8_UINT;
-   image[2].shader_access = image[2].access = PIPE_IMAGE_ACCESS_WRITE;
+   image[2].shader_access = PIPE_IMAGE_ACCESS_WRITE;
+   image[2].access =
+      PIPE_IMAGE_ACCESS_WRITE | PIPE_IMAGE_ACCESS_DRIVER_INTERNAL;
    image[2].u.tex.level = info->dst.level;
    image[2].u.tex.first_layer = 0;
    image[2].u.tex.last_layer = y_dst ? (unsigned)(y_dst->array_size - 1) : 0;
 
    image[3].resource = uv_dst;
    image[3].format = PIPE_FORMAT_R8G8B8A8_UINT;
-   image[3].shader_access = image[3].access = PIPE_IMAGE_ACCESS_WRITE;
+   image[3].shader_access = PIPE_IMAGE_ACCESS_WRITE;
+   image[3].access =
+      PIPE_IMAGE_ACCESS_WRITE | PIPE_IMAGE_ACCESS_DRIVER_INTERNAL;
    image[3].u.tex.level = info->dst.level;
    image[3].u.tex.first_layer = 0;
    image[3].u.tex.last_layer = uv_dst ? (unsigned)(uv_dst->array_size - 1) : 0;

@@ -242,6 +242,12 @@ panfrost_set_shader_images(struct pipe_context *pctx,
 
       struct panfrost_resource *rsrc = pan_resource(image->resource);
 
+      /* Driver-internal images are bound as they are: the MTK detile shader
+       * reads the tiled source through its one-tile-per-row view, and
+       * converting that source here would run the detile shader again. */
+      if (image->access & PIPE_IMAGE_ACCESS_DRIVER_INTERNAL)
+         continue;
+
       /* Images don't work with AFBC/AFRC/tiled, since they require
        * pixel-level granularity */
       if (drm_is_afbc(rsrc->modifier) || drm_is_afrc(rsrc->modifier) ||
