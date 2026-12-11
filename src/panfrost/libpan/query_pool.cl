@@ -130,6 +130,10 @@ panlib_copy_query_result(uint64_t pool_addr, global uint32_t *available_addr,
       case VK_QUERY_TYPE_OCCLUSION:
          write_occlusion_query_result(dst, 0, flags, report_addr, report_count);
          break;
+      case VK_QUERY_TYPE_TIMESTAMP:
+         /* Timestamps are not supported before v10 and never written. */
+         vk_write_query(dst, 0, flags, 0);
+         break;
       default:
          UNREACHABLE("Unsupported query type");
          break;
