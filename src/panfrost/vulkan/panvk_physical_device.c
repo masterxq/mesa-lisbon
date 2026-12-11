@@ -460,8 +460,10 @@ panvk_physical_device_init(struct panvk_physical_device *device,
           drm_device->deviceinfo.platform->compatible &&
           drm_device->deviceinfo.platform->compatible[0] &&
           !strcmp(drm_device->deviceinfo.platform->compatible[0],
-                  "mediatek,mt6785-mali"))
+                  "mediatek,mt6785-mali")) {
+         device->conformant_pre_v10 = true;
          break;
+      }
       FALLTHROUGH;
    case 6:
    case 11:

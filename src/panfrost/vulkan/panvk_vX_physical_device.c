@@ -818,10 +818,13 @@ get_api_version()
 }
 
 static VkConformanceVersion
-get_conformance_version()
+get_conformance_version(const struct panvk_physical_device *device)
 {
    if (PAN_ARCH == 10)
       return (VkConformanceVersion){1, 4, 1, 2};
+
+   if (PAN_ARCH == 7 && device->conformant_pre_v10)
+      return (VkConformanceVersion){1, 4, 7, 2};
 
    return (VkConformanceVersion){0, 0, 0, 0};
 }
@@ -1088,7 +1091,7 @@ panvk_per_arch(get_physical_device_properties)(
       .independentResolve = true,
       /* VK_KHR_driver_properties */
       .driverID = VK_DRIVER_ID_MESA_PANVK,
-      .conformanceVersion = get_conformance_version(),
+      .conformanceVersion = get_conformance_version(device),
       .denormBehaviorIndependence =
          PAN_ARCH >= 9 ? VK_SHADER_FLOAT_CONTROLS_INDEPENDENCE_NONE
                        : VK_SHADER_FLOAT_CONTROLS_INDEPENDENCE_ALL,

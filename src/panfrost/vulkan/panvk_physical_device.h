@@ -43,6 +43,9 @@ struct panvk_physical_device {
 
    const struct pan_model *model;
 
+   /* Device covered by a Vulkan conformance submission before v10. */
+   bool conformant_pre_v10;
+
    union {
       struct {
          struct {
