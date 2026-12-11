@@ -1930,5 +1930,9 @@ panvk_per_arch(CmdEndRendering2KHR)(
       panvk_per_arch(cmd_close_batch)(cmdbuf);
       cmdbuf->cur_batch = NULL;
       panvk_per_arch(cmd_meta_resolve_attachments)(cmdbuf);
+
+      /* Queries outside of a render pass instance use a single query index,
+       * so the view mask must not outlive the render pass. */
+      cmdbuf->state.gfx.render.view_mask = 0;
    }
 }
